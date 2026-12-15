@@ -1,0 +1,47 @@
+AirGive
+Copyright 2026 Jérôme Serre
+
+Ce produit contient du code créé par Jérôme Serre pour le projet AirGive
+(https://airgive.fr, https://github.com/jserre/2611-airgive).
+This product includes software developed by Jérôme Serre for the AirGive
+project.
+
+Le code est distribué sous licence Apache 2.0 (fichier LICENSE). Toute
+redistribution, modifiée ou non, de tout ou partie de ce code doit conserver ce
+fichier NOTICE et citer Jérôme Serre comme auteur d'origine (article 4 de la
+licence).
+Any redistribution of all or part of this code, modified or not, must keep this
+NOTICE file and credit Jérôme Serre as the original author (Section 4 of the
+License).
+
+La licence Apache 2.0 ne donne aucun droit sur le nom « AirGive », sur ses
+logos, son icône, ses visuels ni sur la photo du profil de démonstration
+(article 6 de la licence et fichier MARQUE-ET-VISUELS.md).
+The Apache 2.0 License grants no right to use the "AirGive" name, logos, icon,
+artwork or the photo of the demo profile (Section 6 of the License and
+MARQUE-ET-VISUELS.md).
+
+-------------------------------------------------------------------------------
+Éléments tiers / Third-party material
+
+Sons de pièces / Coin sounds
+  app/src/main/res/raw/pieces.mp3, app/src/main/res/raw/pieces_5.mp3,
+  ios/App/Sons/pieces.mp3, ios/App/Sons/pieces_5.mp3
+  « Clinking Coins 9 » et « Clinking Coins 10 » par AleXZavesa
+  https://freesound.org/people/AleXZavesa/sounds/853714/
+  https://freesound.org/people/AleXZavesa/sounds/853705/
+  Licence Creative Commons Attribution 4.0
+  https://creativecommons.org/licenses/by/4.0/
+
+Police Roboto / Roboto font
+  site/assets/fonts/roboto.woff2
+  Google, licence Apache 2.0 (https://github.com/googlefonts/roboto)
+
+Badges des magasins d'applications / App store badges
+  site/assets/google-play-badge-fr.png, site/assets/app-store-badge-fr.svg
+  Google Play est une marque de Google LLC. App Store est une marque
+  d'Apple Inc. Ces badges suivent les règles d'usage de leurs propriétaires et
+  ne sont pas couverts par la licence de ce dépôt.
+
+Lydia est une marque de son propriétaire. AirGive est un projet indépendant,
+sans lien avec la société Lydia.

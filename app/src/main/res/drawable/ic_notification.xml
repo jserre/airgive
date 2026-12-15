@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de la barre d'état (notifications) : l'avion seul, sans la pièce, réduit de 15 % par rapport au cadrage le plus large (demande de Jérôme). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="918" android:viewportHeight="918">
+    <group android:translateX="-51" android:translateY="-88.5">
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.5"
+            android:pathData="M468,672 L445,850 L575,745Z"/>
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.7"
+            android:pathData="M370,625 L890,215 L468,672 L445,850Z"/>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M130,535 L890,215 L370,625Z"/>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M890,215 L735,880 L468,672Z"/>
+    </group>
+</vector>

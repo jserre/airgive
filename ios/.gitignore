@@ -1,0 +1,6 @@
+AirGive.xcodeproj/
+build/
+build.log
+captures/
+Core/.build/
+.DS_Store

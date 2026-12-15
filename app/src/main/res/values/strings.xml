@@ -1,0 +1,347 @@
+<resources>
+    <!-- Nom de travail : à changer ici uniquement -->
+    <string name="app_name">AirGive</string>
+
+    <!-- Lien Lydia utilisé par les receveurs fictifs du mode démo -->
+    <string name="demo_lydia_link" translatable="false">https://pay.lydia.me/l?t=jeromes0a6x</string>
+
+    <!-- Commun -->
+    <string name="demo_banner">MODE DÉMO · personnes fictives</string>
+    <string name="demo_on">Mode démo activé</string>
+    <string name="demo_off">Mode démo désactivé</string>
+    <string name="demo_code_title">Code</string>
+    <string name="demo_code_ok">Valider</string>
+    <string name="demo_no_payment">Mode démo : aucun paiement, confirmation simulée.</string>
+    <string name="back">Retour</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="save">Enregistrer</string>
+    <string name="start">Commencer</string>
+    <string name="change_mode">Changer de mode (donner / recevoir)</string>
+    <string name="no_browser">Aucun navigateur pour ouvrir la page Lydia.</string>
+
+    <!-- Choix du mode -->
+    <string name="mode_title">Que voulez-vous faire ?</string>
+    <string name="mode_give">Je donne</string>
+    <string name="mode_receive">Je reçois</string>
+    <string name="mode_hint">Vous pourrez changer plus tard.</string>
+
+    <!-- Donneur -->
+    <string name="donor_list_title">Près de vous</string>
+    <string name="donor_refresh">Rechercher à nouveau</string>
+    <string name="donor_empty">Personne à proximité pour l\'instant</string>
+    <string name="prox_very_close">Très proche · moins de 3 m</string>
+    <string name="prox_close">Proche · 3 à 10 m</string>
+    <string name="prox_far">Plus loin · plus de 10 m</string>
+    <string name="donor_amount">Montant</string>
+    <string name="donor_give">Donner %1$s</string>
+    <string name="donor_give_note">Le paiement se fait sur la page Lydia de %1$s, par carte ou Google Pay. AirGive ne touche jamais l\'argent.</string>
+    <string name="donor_fees_title">Je paie les frais Lydia</string>
+    <string name="donor_fees_on">%1$s reçoit le montant entier.</string>
+    <string name="donor_fees_off">Les frais seront retirés de ce que reçoit %1$s.</string>
+    <string name="donor_email_field">Mon email (pour le reçu Lydia)</string>
+    <string name="donor_privacy_note">🔒 AirGive ne transmet à %1$s ni votre nom ni votre email. Attention : si vous avez un compte Lydia, Lydia peut vous reconnaître et montrer à %1$s votre nom et votre photo de profil Lydia.</string>
+    <string name="thanks_title">Merci !</string>
+    <string name="thanks_question">Le don de %1$s est passé ?</string>
+    <string name="thanks_not_passed">C\'est noté : aucun don n\'a été fait.</string>
+    <string name="thanks_done">Retour à la liste</string>
+    <string name="thanks_waiting">Si son téléphone compte les dons, la confirmation s\'affiche ici toute seule, en général en moins d\'une minute. Restez à proximité.</string>
+    <string name="thanks_auto_confirmed">✅ Don confirmé par le téléphone de %1$s.</string>
+
+    <!-- Confirmation et historiques -->
+    <string name="confirm_notif_channel">Dons confirmés</string>
+    <string name="confirm_notif_title">Don confirmé</string>
+    <string name="received_notif_channel">Dons reçus</string>
+    <string name="received_notif_title">Don reçu</string>
+    <string name="received_notif_text">Vous venez de recevoir %1$s.</string>
+    <string name="confirm_notif_text">Votre don de %1$s à %2$s est bien arrivé.</string>
+    <string name="history_given_title">Mes dons</string>
+    <string name="history_given_empty">Vous n\'avez pas encore fait de don avec AirGive.</string>
+    <string name="history_given_note">Cet historique reste sur votre téléphone. Montants hors frais Lydia. Le total du mois compte les dons confirmés et ceux que vous avez déclarés passés.</string>
+    <string name="history_received_title">Dons reçus</string>
+    <string name="history_received_empty">Aucun don repéré pour l\'instant. Les dons sont comptés à partir des notifications Lydia.</string>
+    <string name="history_received_note">Montants annoncés par Lydia. AirGive ne vous dit jamais qui donne. Lydia peut en revanche vous montrer le nom et la photo d\'un donneur qui a un compte Lydia.</string>
+    <string name="history_month_summary">%1$d don(s) · %2$s</string>
+    <string name="history_confirmed">✅ Confirmé par son téléphone</string>
+    <string name="history_declared">Déclaré passé par vous</string>
+    <string name="history_cancelled">Abandonné</string>
+    <string name="history_waiting">Non confirmé</string>
+
+    <!-- Receveur : accueil -->
+    <string name="intro_title">Recevoir des dons sans monnaie</string>
+    <string name="intro_1">Les passants proches de vous voient votre prénom et votre photo, et peuvent vous donner 1, 2 ou 5 €.</string>
+    <string name="intro_2">L\'argent arrive directement sur votre compte Lydia : AirGive ne le touche jamais.</string>
+    <string name="intro_3">Vous choisissez quand être visible, et vous devenez invisible d\'un geste.</string>
+
+    <!-- Receveur : profil -->
+    <string name="profile_title">Mon profil</string>
+    <string name="profile_photo_pick">Choisir une photo</string>
+    <string name="profile_photo_remove">Retirer la photo</string>
+    <string name="profile_photo_optional">Facultatif</string>
+    <string name="profile_name">Prénom ou pseudo</string>
+    <string name="profile_link">Lien de ma page Lydia</string>
+    <string name="profile_link_help">Dans Lydia : partagez votre lien de paiement, puis collez-le ici.</string>
+    <string name="profile_link_invalid">Ce n\'est pas un lien Lydia (il doit commencer par https://…lydia.me).</string>
+    <string name="profile_link_test">Tester mon lien (2 €)</string>
+    <string name="profile_thanks">Mon message de remerciement</string>
+    <string name="profile_thanks_placeholder">Merci beaucoup, bonne journée !</string>
+
+    <!-- Receveur : explications des autorisations (maquettes) -->
+    <string name="perm_step">Étape %1$d sur %2$d</string>
+    <string name="perm_ok">J\'ai compris</string>
+    <string name="perm_mock_note">Le téléphone vous demandera ces autorisations au moment où vous deviendrez visible.</string>
+    <string name="perm_visible_title">Être visible des donneurs proches</string>
+    <string name="perm_visible_body">Quand vous êtes « Visible », votre téléphone signale votre présence aux passants qui ont l\'app, à quelques mètres. Une notification reste affichée tant que c\'est actif, avec un bouton pour devenir invisible. Pour l\'afficher, le téléphone va vous demander l\'autorisation « Notifications ».</string>
+    <string name="perm_bt_title">Bluetooth</string>
+    <string name="perm_bt_body">Le signal passe par le Bluetooth, même écran éteint. Il contient votre prénom, votre message, votre lien Lydia et votre photo : ni votre position, ni votre numéro. Le téléphone va vous demander l\'autorisation « Appareils à proximité ».</string>
+    <string name="perm_notif_title">Lire les notifications Lydia</string>
+    <string name="perm_notif_body">Pour compter vos dons et confirmer aux donneurs que leur don est arrivé, l\'app repère les notifications « paiement reçu » de Lydia. Elle ignore toutes les autres. Rien ne quitte votre téléphone. C\'est facultatif. Le bouton ouvre le réglage du téléphone : activez AirGive, puis revenez.</string>
+
+    <!-- Receveur : écran principal -->
+    <string name="home_hello">Bonjour %1$s</string>
+    <string name="home_visible">VISIBLE</string>
+    <string name="home_invisible">INVISIBLE</string>
+    <string name="home_visible_hint">Les passants proches vous voient. Touchez pour devenir invisible.</string>
+    <string name="home_problem">INVISIBLE</string>
+    <string name="home_invisible_hint">Personne ne vous voit. Touchez pour devenir visible.</string>
+    <string name="home_received_today">Dons reçus aujourd\'hui</string>
+    <string name="home_simulated">(simulé pour l\'instant)</string>
+    <string name="home_simulate_donation">+1 don simulé</string>
+    <string name="home_profile">Mon profil</string>
+    <string name="menu_open">Ouvrir le menu</string>
+
+    <!-- Test Bluetooth du téléphone -->
+    <string name="ble_ok">✅ Ce téléphone sait émettre en Bluetooth (diffusion étendue).</string>
+    <string name="ble_ok_legacy">⚠️ Ce téléphone sait émettre en Bluetooth, mais pas en diffusion étendue : seul un profil réduit passera.</string>
+    <string name="ble_cannot_advertise">⚠️ Ce téléphone ne sait pas émettre en Bluetooth : il ne pourra pas servir de receveur.</string>
+    <string name="ble_no_ble">⚠️ Ce téléphone n\'a pas de Bluetooth basse consommation.</string>
+    <string name="ble_off">ℹ️ Bluetooth éteint : allumez-le pour vérifier que ce téléphone sait émettre.</string>
+    <string name="ble_unknown">ℹ️ Impossible de vérifier le Bluetooth de ce téléphone.</string>
+
+    <!-- Jalon 2 : émission (receveur) -->
+    <string name="beacon_off">Diffusion Bluetooth arrêtée.</string>
+    <string name="beacon_starting">Démarrage de la diffusion…</string>
+    <string name="beacon_on_extended">Diffusion Bluetooth active.</string>
+    <string name="beacon_on_legacy">Diffusion Bluetooth active (profil réduit).</string>
+    <string name="beacon_bt_off">Bluetooth coupé : vous êtes invisible. Rallumez le Bluetooth pour redevenir visible.</string>
+    <string name="beacon_failed">La diffusion Bluetooth a échoué sur ce téléphone.</string>
+    <string name="beacon_cannot_start">Le téléphone a refusé de démarrer la diffusion.</string>
+    <string name="beacon_need_permission">Sans l\'autorisation Bluetooth, vous ne pouvez pas être visible.</string>
+    <string name="notif_channel">Visible des donneurs</string>
+    <string name="notif_title">Vous êtes visible</string>
+    <string name="notif_text">Les donneurs proches voient votre prénom.</string>
+    <string name="notif_bt_off_title">Bluetooth coupé : vous êtes invisible</string>
+    <string name="notif_bt_off_text">Rallumez le Bluetooth pour redevenir visible.</string>
+    <string name="notif_stop">Devenir invisible</string>
+
+    <!-- Jalon 2 : balayage (donneur) -->
+    <string name="scan_need_permission">Pour voir les personnes proches, l\'app a besoin du Bluetooth.</string>
+    <string name="scan_bt_off">Le Bluetooth est éteint.</string>
+    <string name="scan_open_bt">Allumer le Bluetooth</string>
+    <string name="scan_failed">La recherche Bluetooth a échoué.</string>
+    <string name="scan_too_often">Le téléphone limite les recherches répétées. Attendez 30 secondes.</string>
+    <string name="scan_retry">Réessayer</string>
+    <string name="scan_no_extended">⚠️ Ce téléphone ne lit pas la diffusion étendue : certains receveurs peuvent ne pas apparaître.</string>
+    <string name="default_thanks">Merci beaucoup, bonne journée !</string>
+
+    <!-- Jalon 2 : écrans d'explication avant demande système -->
+    <string name="ask_allow">Autoriser</string>
+    <string name="ask_later">Pas maintenant</string>
+    <string name="ask_advertise_title">Être visible en Bluetooth</string>
+    <string name="ask_advertise_body">Votre téléphone va diffuser votre prénom, votre lien Lydia et votre message aux passants proches qui ont l\'app, même écran éteint. Une notification permanente vous le rappelle, avec un bouton pour devenir invisible. Le téléphone va vous demander deux autorisations : « Appareils à proximité » et « Notifications ».</string>
+    <string name="ask_scan_title">Trouver les personnes proches</string>
+    <string name="ask_scan_body">L\'app écoute le Bluetooth uniquement quand elle est ouverte, pour trouver les personnes qui acceptent de recevoir des dons. Elle ne sert pas à vous localiser et n\'enregistre aucune position. Le téléphone va vous demander l\'autorisation « Appareils à proximité ».</string>
+
+    <!-- Jalon 4 : confirmation des dons par les notifications Lydia -->
+    <string name="ask_lydia_title">Compter vos dons automatiquement</string>
+    <string name="ask_lydia_body">Quand Lydia vous prévient d\'un paiement reçu, AirGive peut l\'ajouter à votre compteur du jour. Pour cela, Android doit lui donner accès aux notifications. AirGive ne garde que celles de Lydia : toutes les autres sont ignorées, sans être lues ni enregistrées. Rien ne quitte votre téléphone. Vous pouvez retirer cet accès à tout moment.</string>
+    <string name="ask_open_settings">Ouvrir le réglage</string>
+    <string name="ask_lydia_restricted">Si le réglage est grisé : Réglages > Applications > AirGive > menu ⋮ en haut à droite > « Autoriser les paramètres restreints », puis revenez ici.</string>
+    <string name="home_total">Total : %1$s</string>
+    <string name="home_confirm_on">✅ Comptés à partir des notifications Lydia.</string>
+    <string name="home_confirm_off">⚠️ Vos dons ne sont pas comptés, et les donneurs ne reçoivent pas de confirmation.</string>
+    <string name="donor_no_confirm">⚠️ Le téléphone de %1$s ne confirme pas les dons. Votre don lui parviendra par Lydia, mais AirGive ne pourra pas vous le confirmer.</string>
+    <string name="home_enable_lydia">Compter mes dons automatiquement</string>
+    <string name="home_lydia_log">Voir les notifications Lydia reçues</string>
+    <string name="lydia_log_title">Notifications Lydia reçues</string>
+    <string name="lydia_log_hint">Texte brut, pour vérifier la règle qui repère un paiement. Seules les notifications de Lydia apparaissent ici.</string>
+    <string name="lydia_log_empty">Aucune notification Lydia reçue depuis l\'activation.</string>
+    <string name="lydia_log_clear">Effacer cette liste</string>
+
+    <!-- Diagnostic -->
+    <string name="diag_title">Diagnostic</string>
+    <string name="diag_share">Partager le journal</string>
+    <string name="diag_clear">Effacer le journal</string>
+    <string name="diag_empty">Journal vide pour l\'instant.</string>
+    <string name="settings_link">⚙ Paramètres</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_donations">Mes dons</string>
+    <string name="settings_fees_on">La personne reçoit le montant entier.</string>
+    <string name="settings_fees_off">Les frais sont retirés de ce que reçoit la personne.</string>
+    <string name="settings_email_hint">Lydia le demande pour vous envoyer le reçu. Il est mémorisé sur ce téléphone pour ne pas le retaper à chaque don, et n\'est transmis qu\'à Lydia : la personne aidée n\'y a jamais accès.</string>
+    <string name="settings_photos_title">Photos enregistrées</string>
+    <string name="settings_photos_count">Photos de personnes croisées gardées sur ce téléphone : %1$d</string>
+    <string name="settings_photos_hint">Elles servent à afficher la personne tout de suite quand vous la recroisez. Chaque photo est effacée automatiquement après 12 mois sans recroiser la personne.</string>
+    <string name="settings_photos_clear">Effacer les photos enregistrées</string>
+    <string name="settings_photos_cleared">Photos effacées</string>
+    <string name="settings_counting">Comptage automatique des dons</string>
+    <string name="settings_counting_off">Désactivé : vos dons ne sont pas comptés et les donneurs ne reçoivent pas de confirmation.</string>
+    <string name="settings_phone">Ce téléphone</string>
+    <string name="settings_app">Application</string>
+    <string name="settings_demo">Mode démo</string>
+    <string name="settings_demo_hint">Personnes fictives, pour montrer l\'app sans Bluetooth.</string>
+    <string name="settings_version">AirGive version %1$s</string>
+    <string name="faq_link">Questions fréquentes</string>
+    <string name="faq_title">Questions fréquentes</string>
+    <string name="share_menu">Partager AirGive</string>
+    <string name="menu_privacy">Confidentialité</string>
+    <string name="menu_contact">Contact</string>
+    <string name="contact_mail_subject">AirGive : contact</string>
+    <string name="share_install">Installer AirGive</string>
+    <string name="splash_close">Toucher pour fermer</string>
+    <string name="faq_section_all">Pour tous</string>
+    <string name="faq_section_donor">Si vous donnez</string>
+    <string name="faq_section_receiver">Si vous recevez</string>
+    <string-array name="faq_all">
+        <item>À quoi sert AirGive ?|À donner à une personne qui accepte les dons, quand on n\'a pas de monnaie sur soi. La personne qui souhaite recevoir se rend visible avec son téléphone. Le passant qui a l\'app la voit s\'afficher à quelques mètres, choisit un montant et paie par carte sur la page Lydia de cette personne. L\'argent lui arrive directement.</item>
+        <item>AirGive est-il payant ?|Non. AirGive est 100 {pc} gratuit, pour la personne qui donne comme pour celle qui reçoit : pas d\'abonnement, pas de commission, pas de publicité. Seul Lydia, le service de paiement, prélève des frais de gestion sur chaque don (2,5 {pc} du montant, 0,10 € au minimum, selon ses tarifs actuels). AirGive n\'y touche pas et ne reçoit rien.</item>
+        <item>L\'argent passe-t-il par AirGive ?|Non, jamais. AirGive se contente d\'ouvrir la page de paiement Lydia de la personne. L\'argent va directement de la carte du donneur au compte Lydia de la personne aidée. Il n\'y a ni cagnotte commune, ni association intermédiaire.</item>
+        <item>Où vont mes données ?|Nulle part. AirGive n\'a pas de serveur et pas de compte utilisateur. L\'app n\'a même pas l\'autorisation d\'accéder à Internet : seule la page de paiement Lydia s\'ouvre dans votre navigateur. Votre profil, votre historique et vos réglages restent sur votre téléphone.</item>
+        <item>Suis-je localisé ou suivi ?|Non. AirGive n\'utilise pas le GPS et n\'enregistre aucune position. Le Bluetooth sert seulement à se repérer entre téléphones à quelques mètres. Sur les téléphones anciens (Android 11 et moins), Android exige l\'autorisation « Position » pour chercher en Bluetooth : AirGive ne s\'en sert pour rien d\'autre.</item>
+        <item>D\'où viennent les sons de pièces ?|Ce sont les enregistrements « Clinking Coins 9 » et « Clinking Coins 10 » d\'AleXZavesa, publiés sur freesound.org sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Ils sont utilisés sans modification. Le son suit le réglage de votre téléphone : rien en mode silencieux ou « Ne pas déranger ».</item>
+    </string-array>
+    <string-array name="faq_donor">
+        <item>Comment être sûr que mon don arrive à la bonne personne ?|Le prénom et la photo affichés viennent du téléphone de la personne, à quelques mètres de vous : vérifiez qu\'ils correspondent à celle que vous avez en face. La page Lydia affiche ensuite le destinataire avant de payer. Quand son téléphone reçoit le don, AirGive vous le confirme. Limite à connaître : AirGive ne vérifie pas l\'identité des personnes.</item>
+        <item>Que fera la personne de mon don ?|Ce qu\'elle veut, comme avec une pièce. AirGive ne contrôle pas et ne restreint pas l\'usage de l\'argent : c\'est un choix, pour respecter la liberté de la personne.</item>
+        <item>Pourquoi me demande-t-on mon email ?|C\'est Lydia qui l\'exige, pour vous envoyer le reçu du paiement. AirGive le mémorise sur votre téléphone pour vous éviter de le retaper à chaque don, et le transmet uniquement à Lydia. Lydia ne le communique pas à la personne qui reçoit votre don. Vous pouvez le modifier dans les Paramètres.</item>
+        <item>La personne saura-t-elle qui je suis ?|Pas par AirGive, qui ne lui transmet rien sur vous : ni nom, ni email, ni photo. En revanche, si vous avez un compte Lydia, Lydia peut vous reconnaître au moment du paiement et lui montrer votre nom et votre photo de profil Lydia. AirGive n\'a aucun moyen de l\'empêcher.</item>
+        <item>Dois-je créer un compte ou avoir Lydia ?|Non. Pas de compte AirGive, et pas besoin de l\'application Lydia : vous payez par carte bancaire ou Google Pay sur la page Lydia du receveur.</item>
+        <item>Quelles autorisations l\'app me demande-t-elle ?|« Appareils à proximité » (Bluetooth), pour repérer les personnes à quelques mètres et recevoir leur photo. « Notifications », facultative, pour vous prévenir quand un don est confirmé. Rien d\'autre : ni contacts, ni position, ni appareil photo.</item>
+        <item>Pourquoi garder la photo des personnes croisées ?|Pour l\'afficher tout de suite si vous recroisez la personne. Ces photos restent sur votre téléphone, sont effacées automatiquement après 12 mois sans la recroiser, et vous pouvez les effacer à tout moment dans les Paramètres.</item>
+        <item>Que sont « Croisés récemment » et « Mes favoris » ?|« Croisés récemment » garde les personnes passées à quelques mètres de vous pendant que l\'app était ouverte, pour donner après coup sans vous arrêter. Ni lieu ni heure précise (seulement « ce matin », « hier soir »), et la liste s\'efface d\'elle-même au bout de 48 heures. Une personne peut refuser d\'y apparaître. Les favoris, c\'est vous qui les ajoutez depuis la fiche d\'une personne. AirGive ne vous prévient jamais quand un favori est près de vous. Tout reste sur votre téléphone, et se coupe ou s\'efface dans les Paramètres.</item>
+    </string-array>
+    <string-array name="faq_receiver">
+        <item>Qui peut me voir ?|Seulement les personnes qui ont l\'app, à quelques mètres de vous, et uniquement quand vous êtes sur « Visible ». Elles voient votre prénom, votre photo et votre message de remerciement. Un seul geste vous rend invisible : plus rien n\'est émis.</item>
+        <item>Dois-je porter un badge ou raconter mon histoire ?|Non. Rien à porter, pas de code à afficher, pas d\'histoire à écrire. Vous choisissez le prénom affiché, la photo est facultative, et vous ne recevez rien d\'autre des donneurs que leurs dons.</item>
+        <item>Puis-je utiliser l\'argent librement ?|Oui. Les dons arrivent directement sur votre compte Lydia, sans condition : pas de liste d\'achats autorisés, pas de rendez-vous obligatoire, pas de plafond fixé par AirGive.</item>
+        <item>Pourquoi l\'accès aux notifications ? AirGive lit-il mes messages ?|Non. Cet accès sert uniquement à repérer les notifications de Lydia, pour compter vos dons et confirmer au donneur que le sien est arrivé. Le tri se fait sur votre téléphone : les autres notifications ne sont ni lues, ni gardées, ni envoyées. Cet accès est facultatif : sans lui, vous recevez quand même les dons, mais ils ne sont ni comptés ni confirmés.</item>
+        <item>Les donneurs savent-ils combien je reçois ?|Non, l\'app ne leur montre ni vos totaux ni votre historique. Pour confirmer un don, votre téléphone émet seulement un numéro d\'ordre et le montant du dernier don reçu.</item>
+        <item>De quoi ai-je besoin ?|D\'un téléphone Android avec Bluetooth et d\'un compte Lydia avec son lien de paiement. Sans téléphone, AirGive ne fonctionne pas.</item>
+        <item>Quelles autorisations l\'app me demande-t-elle ?|« Appareils à proximité » (Bluetooth), pour être visible et envoyer votre photo. « Notifications », pour afficher en permanence que vous êtes visible. « Accès aux notifications », facultatif, pour compter les dons Lydia. La photo de profil est choisie par vous, sans accès à vos autres photos.</item>
+        <item>Un donneur peut-il me retrouver plus tard ?|S\'il vous a croisé à quelques mètres, il peut vous retrouver pendant 48 heures dans sa liste « Croisés récemment », sans lieu ni heure précise, pour donner après coup. Vous pouvez refuser dans les Paramètres. Un donneur peut aussi vous ajouter à ses favoris : il garde alors votre prénom et votre lien Lydia, mais ne sait jamais où vous êtes ni quand vous êtes près de lui.</item>
+        <item>Et la batterie ?|Être visible consomme peu : environ 1 {pc} de batterie par heure lors de nos tests. Passez sur « Invisible » pour arrêter complètement.</item>
+    </string-array>
+    <string name="scan_need_permission_detail">L\'app écoute le Bluetooth uniquement quand elle est ouverte. Elle ne sert pas à vous localiser et n\'enregistre aucune position. Le téléphone va vous demander l\'autorisation « Appareils à proximité », puis « Notifications » pour vous prévenir quand un don est confirmé.</string>
+    <string name="scan_open_settings">Autorisez « Appareils à proximité » dans Autorisations.</string>
+    <string name="first_gift_title">Avant votre premier don</string>
+    <string name="first_gift_fees_numbered">1. Qui paie les frais Lydia ?</string>
+    <string name="first_gift_fees_hint">2,5 % du don, 0,10 € minimum, prélevés par Lydia. AirGive ne touche rien.</string>
+    <string name="first_gift_fees_me">Moi : %1$s reçoit %2$s entiers</string>
+    <string name="first_gift_email_numbered">2. Votre email</string>
+    <string name="first_gift_email">Votre email</string>
+    <string name="first_gift_email_label">Email</string>
+    <string name="first_gift_email_why">Lydia l\'exige pour vous envoyer le reçu. Il reste sur ce téléphone et %1$s ne le voit pas.</string>
+    <string name="first_gift_go">Donner %1$s avec Lydia</string>
+    <string name="first_gift_once">Demandé une seule fois. Modifiable dans les Paramètres.</string>
+    <string name="fees_question">Qui paie les frais Lydia ?</string>
+    <string name="fees_choice_deducted">Les frais sont déduits de mon don</string>
+    <string name="home_change_photo">Changer ma photo</string>
+    <string name="home_received_week">Dons reçus cette semaine</string>
+    <string name="home_received_month">Dons reçus ce mois-ci</string>
+    <string name="home_received_last_month">Dons reçus le mois dernier</string>
+    <string name="donor_sum_today">Vous avez donné %1$s aujourd\'hui ! ❤️ 🙏</string>
+    <string name="donor_sum_week">Vous avez donné %1$s cette semaine ! ❤️ 🙏</string>
+    <string name="donor_sum_month">Vous avez donné %1$s ce mois-ci ! ❤️ 🙏</string>
+    <string name="donor_sum_last_month">Vous avez donné %1$s le mois dernier ! ❤️ 🙏</string>
+    <string name="donor_sum_months_ago">Vous avez donné %1$s il y a %2$d mois.</string>
+    <string name="donor_sum_last_months">Vous avez donné pour la dernière fois il y a %1$d mois.</string>
+    <string name="donor_sum_last_years">Vous avez donné pour la dernière fois il y a %1$d ans.</string>
+
+    <!-- Conditions d'utilisation et modération (version 38) -->
+    <string name="terms_pitch">Donnez 1, 2 ou 5 € à une personne près de vous, sans monnaie. Ou recevez des dons, simplement.</string>
+    <string name="terms_title">Avant de commencer, quelques règles</string>
+    <string name="terms_intro">Pour que cela reste sûr et respectueux, chacun accepte ces règles.</string>
+    <string name="terms_rule_1">Vous avez 18 ans ou plus.</string>
+    <string name="terms_rule_2">Le prénom, la photo et le message de remerciement ne contiennent rien de haineux, raciste, sexuel, violent, menaçant ou trompeur, et n\'usurpent l\'identité de personne.</string>
+    <string name="terms_rule_3">Vous pouvez masquer ou signaler une personne depuis sa fiche. Les signalements sont examinés par l\'éditeur.</string>
+    <string name="terms_rule_4">Un profil qui ne respecte pas ces règles peut être signalé et masqué par les autres utilisateurs.</string>
+    <string name="terms_rule_5">AirGive ne touche jamais à l\'argent : le paiement se fait chez Lydia, selon les conditions de Lydia.</string>
+    <string name="terms_read_full">Lire les conditions complètes</string>
+    <string name="terms_accept">J\'accepte les conditions</string>
+    <string name="terms_accept_note">En continuant, vous acceptez les conditions d\'utilisation et la politique de confidentialité d\'AirGive.</string>
+    <string name="terms_link">Conditions d\'utilisation</string>
+    <string name="privacy_link">Politique de confidentialité</string>
+    <string name="profile_rules_before">"Prénom, photo et message doivent "</string>
+    <string name="profile_rules_link">respecter les règles d\'AirGive</string>
+    <string name="moderation_title">Un problème avec ce profil ?</string>
+    <string name="hide_button">Masquer cette personne</string>
+    <string name="hide_button_short">Masquer</string>
+    <string name="hide_confirm_title">Masquer %1$s ?</string>
+    <string name="hide_confirm_body">%1$s n\'apparaîtra plus sur ce téléphone. Vous pourrez annuler dans les Paramètres.</string>
+    <string name="hide_done">%1$s est masqué. Annulable dans les Paramètres.</string>
+    <string name="report_button">Signaler cette personne</string>
+    <string name="report_button_short">Signaler</string>
+    <string name="report_confirm_title">Signaler %1$s ?</string>
+    <string name="report_confirm_body">Un e-mail déjà rempli va s\'ouvrir : dites en une phrase ce qui pose problème (prénom, photo ou message), puis envoyez-le. %1$s sera aussi masqué sur ce téléphone.</string>
+    <string name="report_mail_subject">Signalement AirGive</string>
+    <string name="report_mail_body">Je signale ce profil AirGive.\n\nPrénom affiché : %1$s\nIdentifiant : %2$s\nDate : %3$s\n\nCe qui pose problème (prénom, photo, message) :\n</string>
+    <string name="report_no_mail">Aucune application d\'e-mail sur ce téléphone. Écrivez à %1$s.</string>
+    <string name="settings_hidden_title">Personnes masquées</string>
+    <string name="settings_hidden_count">%1$d personne(s) masquée(s) sur ce téléphone.</string>
+    <string name="settings_hidden_hint">Une personne masquée n\'apparaît plus dans « Près de vous ».</string>
+    <string name="settings_hidden_clear">Ne plus masquer personne</string>
+    <string name="settings_hidden_cleared">Plus personne n\'est masqué</string>
+    <!-- Favoris et personnes croisées (côté donneur), réglage du receveur -->
+    <string name="crossed_title">Croisés récemment</string>
+    <string name="crossed_button">Croisés récemment (%1$d)</string>
+    <string name="crossed_note">Les personnes passées à moins de 10 m environ pendant que l\'app était ouverte. La liste reste sur ce téléphone, sans lieu ni heure précise, et s\'efface d\'elle-même au bout de 48 heures.</string>
+    <string name="crossed_empty">Personne pour l\'instant.</string>
+    <string name="favorites_title">Mes favoris</string>
+    <string name="favorites_button">Mes favoris (%1$d)</string>
+    <string name="favorites_note">Les personnes que vous avez ajoutées. Votre don part sur leur page Lydia, même si elles ne sont pas à côté de vous. AirGive ne vous prévient jamais quand un favori est près de vous.</string>
+    <string name="favorites_empty">Aucun favori pour l\'instant.</string>
+    <string name="favorite_add">☆ Ajouter à mes favoris</string>
+    <string name="favorite_add_name">☆ Ajouter %1$s à mes favoris</string>
+    <string name="favorite_remove">★ Retirer de mes favoris</string>
+    <string name="favorite_added">%1$s est dans vos favoris</string>
+    <string name="favorite_removed">%1$s n\'est plus dans vos favoris</string>
+    <string name="favorite_mark">★ %1$s</string>
+    <string name="moment_0">Près de vous cette nuit</string>
+    <string name="moment_1">Près de vous ce matin</string>
+    <string name="moment_2">Près de vous cet après-midi</string>
+    <string name="moment_3">Près de vous ce soir</string>
+    <string name="moment_4">Près de vous hier soir</string>
+    <string name="moment_5">Près de vous hier après-midi</string>
+    <string name="moment_6">Près de vous hier matin</string>
+    <string name="moment_7">Près de vous avant-hier</string>
+    <string name="favorite_subtitle">Dans vos favoris</string>
+    <string name="remote_give_note">%1$s n\'est pas à côté de vous : son téléphone ne pourra pas confirmer le don. Vous direz vous-même s\'il est passé.</string>
+    <string name="settings_memory_title">Favoris et personnes croisées</string>
+    <string name="settings_keep_crossed">Garder les personnes croisées</string>
+    <string name="settings_keep_crossed_hint">48 heures au plus, sur ce téléphone, pour donner après coup. Ni lieu ni heure précise.</string>
+    <string name="settings_favorites_count">%1$d favori(s) sur ce téléphone.</string>
+    <string name="settings_favorites_clear">Effacer mes favoris</string>
+    <string name="settings_favorites_cleared">Favoris effacés</string>
+    <string name="settings_crossed_clear">Effacer les personnes croisées</string>
+    <string name="settings_crossed_cleared">Liste des personnes croisées effacée</string>
+    <string name="settings_listed_title">Listes « croisés récemment »</string>
+    <string name="settings_listed">Apparaître dans les listes des donneurs</string>
+    <string name="settings_listed_on">Oui : un donneur qui vous a croisé à quelques mètres peut vous retrouver pendant 48 heures pour donner après coup. Il ne voit ni lieu ni heure précise.</string>
+    <string name="settings_listed_off">Non : vous n\'apparaissez qu\'aux donneurs qui sont près de vous, au moment présent.</string>
+    <!-- Démo / Tester un don : profil réel de Jérôme, lien Lydia réel (voir data/Trial.kt). -->
+    <string name="trial_menu">Démo / Tester un don</string>
+    <string name="trial_menu_quit">Quitter la démo</string>
+    <string name="trial_button">Démo / Tester un don</string>
+    <string name="trial_intro_title">Démo / Tester un don</string>
+    <string name="trial_intro_body">La démo simule l\'affichage d\'un receveur AirGive à proximité (Jérôme, le créateur d\'AirGive) et vous montre la succession d\'écrans pour faire un don.</string>
+    <string name="trial_intro_warning">ATTENTION : si vous allez jusqu\'au bout des écrans Lydia et validez le don de test, celui-ci aura lieu, et sera définitif et non remboursable ! Il n\'y a pas besoin de valider le don pour comprendre l\'utilisation d\'AirGive.</string>
+    <string name="trial_intro_go">Commencer la démo</string>
+    <string name="trial_intro_cancel">Annuler</string>
+    <string name="trial_banner">Mode démo · Tester un don</string>
+    <string name="trial_quit">Quitter ✕</string>
+    <string name="trial_quit_label">Quitter le mode démo</string>
+    <string name="trial_avatar_band">Démo - Test de don</string>
+    <string name="trial_detail_warning">⚠️ Démo : le lien Lydia est réel. Si vous validez le paiement chez Lydia, le don est définitif. Pour comprendre AirGive, il suffit de vous arrêter à la page Lydia.</string>
+    <string name="trial_ended">Mode démo terminé</string>
+    <string name="donor_searching">Recherche en cours…</string>
+</resources>
