@@ -147,7 +147,7 @@ struct DonorPeopleScreen: View {
             }
             Text(list == .favorites
                  ? "Les personnes que vous avez ajoutées. Votre don part sur leur page Lydia, même si elles ne sont pas à côté de vous. AirGive ne vous prévient jamais quand un favori est près de vous."
-                 : "Les personnes passées à moins de 10 m environ pendant que l'app était ouverte. La liste reste sur ce téléphone, sans lieu ni heure précise, et s'efface d'elle-même au bout de 48 heures.")
+                 : "Les personnes qui reçoivent des dons et que vous avez croisées récemment, app AirGive ouverte. Vous pouvez leur donner pendant 48 heures, même si elles ne sont plus à côté de vous. Ensuite, elles s'effacent de cette liste.\n\nEnvie de pouvoir donner à quelqu'un plus tard ? Ajoutez-le à vos favoris ⭐")
                 .font(Theme.body)
             SecondaryButton(title: "Retour") { model.screen = .list }
         }
@@ -218,7 +218,7 @@ struct DonorDetailScreen: View {
 
             if model.trial && Trial.isTrial(r.id) {
                 // Démo : le lien Lydia est réel. On le redit juste avant le bouton « Donner ».
-                Text("⚠️ Démo : le lien Lydia est réel. Si vous validez le paiement chez Lydia, le don est définitif. Pour comprendre AirGive, il suffit de vous arrêter à la page Lydia.")
+                Text("Démo : le lien Lydia est bien réel. Arrêtez-vous à la page Lydia, c'est suffisant pour tout comprendre 😉 Si vous allez jusqu'au paiement, le don sera définitif.")
                     .font(Theme.titleMedium)
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -309,6 +309,8 @@ struct FirstGiftSheet: View {
 
     @State private var pays: Bool?
     @State private var mail: String
+    /// Deux réglages : présentés l'un après l'autre (choisir les frais passe à l'email), pour rester simple.
+    @State private var step: Int
 
     init(receiverName: String, amountCents: Int, askFees: Bool, initialPays: Bool?, askEmail: Bool, initialEmail: String,
          onConfirm: @escaping (_ pays: Bool?, _ email: String?) -> Void) {
@@ -321,6 +323,7 @@ struct FirstGiftSheet: View {
         self.onConfirm = onConfirm
         _pays = State(initialValue: initialPays)
         _mail = State(initialValue: initialEmail)
+        _step = State(initialValue: askFees ? 0 : 1)
     }
 
     var body: some View {
@@ -329,15 +332,22 @@ struct FirstGiftSheet: View {
         let ok = (!askFees || pays != nil) && (!askEmail || emailOk)
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Avant votre premier don").font(Theme.title)
-                if askFees {
-                    Text(both ? "1. Qui paie les frais Lydia ?" : "Qui paie les frais Lydia ?").font(Theme.titleMedium)
+                Text(both ? "Deux réglages rapides pour vos futurs dons" : "Un réglage rapide pour vos futurs dons")
+                    .font(Theme.title)
+                Text(both ? "Demandés une seule fois, modifiables ensuite dans les Paramètres."
+                          : "Demandé une seule fois, modifiable ensuite dans les Paramètres.")
+                    .font(Theme.bodyLarge)
+                    .foregroundColor(Theme.brand)
+                if both {
+                    Text("Réglage \(step + 1) sur 2").font(.system(size: 16, weight: .semibold)).foregroundColor(.gray)
+                }
+                if step == 0 {
+                    Text("Qui paie les frais Lydia ?").font(Theme.titleMedium)
                     Text("2,5 % du don, 0,10 € minimum, prélevés par Lydia. AirGive ne touche rien.").font(Theme.body)
                     feesChoice(true, "Moi : \(receiverName) reçoit \(Money.euros(amountCents)) entiers")
                     feesChoice(false, "Les frais sont déduits de mon don")
-                }
-                if askEmail {
-                    Text(both ? "2. Votre email" : "Votre email").font(Theme.titleMedium)
+                } else {
+                    Text("Votre email").font(Theme.titleMedium)
                     TextField("Email", text: $mail)
                         .font(Theme.bodyLarge)
                         .keyboardType(.emailAddress)
@@ -350,11 +360,16 @@ struct FirstGiftSheet: View {
                     Text("Lydia l'exige pour vous envoyer le reçu. Il reste sur ce téléphone et \(receiverName) ne le voit pas.")
                         .font(Theme.body)
                 }
-                BigButton(title: "Donner \(Money.euros(amountCents)) avec Lydia", color: Theme.success, enabled: ok) {
-                    onConfirm(askFees ? pays : nil,
-                              askEmail ? String(mail.trimmingCharacters(in: .whitespacesAndNewlines).prefix(120)) : nil)
+                // Le don part depuis le dernier réglage (l'email s'il est demandé, sinon les frais).
+                if step == 1 || !askEmail {
+                    BigButton(title: "Donner \(Money.euros(amountCents)) avec Lydia", color: Theme.success, enabled: ok) {
+                        onConfirm(askFees ? pays : nil,
+                                  askEmail ? String(mail.trimmingCharacters(in: .whitespacesAndNewlines).prefix(120)) : nil)
+                    }
                 }
-                Text("Demandé une seule fois. Modifiable dans les Paramètres.").font(Theme.body)
+                if both && step == 1 {
+                    LinkButton(title: "← Revenir aux frais") { step = 0 }
+                }
             }
             .foregroundColor(Theme.text)
             .padding(24)
@@ -366,7 +381,10 @@ struct FirstGiftSheet: View {
 
     private func feesChoice(_ value: Bool, _ label: String) -> some View {
         let selected = pays == value
-        return Button { pays = value } label: {
+        return Button {
+            pays = value
+            if askEmail { step = 1 }
+        } label: {
             Text(selected ? "✓ " + label : label)
                 .font(Theme.bodyLarge)
                 .multilineTextAlignment(.center)

@@ -480,6 +480,8 @@ private fun FirstGiftSheet(
     var mail by remember { mutableStateOf(initialEmail) }
     val emailOk = LydiaLink.looksLikeEmail(mail)
     val both = askFees && askEmail
+    // Deux réglages : présentés l'un après l'autre (choisir les frais passe à l'email), pour rester simple.
+    var step by remember { mutableStateOf(if (askFees) 0 else 1) }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -495,12 +497,24 @@ private fun FirstGiftSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.first_gift_title), style = MaterialTheme.typography.headlineSmall)
-            if (askFees) {
+            Text(
+                stringResource(if (both) R.string.first_gift_title_two else R.string.first_gift_title_one),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Text(
+                stringResource(if (both) R.string.first_gift_once_two else R.string.first_gift_once),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            if (both) {
                 Text(
-                    stringResource(if (both) R.string.first_gift_fees_numbered else R.string.fees_question),
-                    style = MaterialTheme.typography.titleLarge,
+                    stringResource(R.string.first_gift_step, step + 1),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            if (step == 0) {
+                Text(stringResource(R.string.fees_question), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.first_gift_fees_hint), style = MaterialTheme.typography.bodyMedium)
                 listOf(
                     true to stringResource(R.string.first_gift_fees_me, receiverName, euros(amountCents)),
@@ -511,22 +525,19 @@ private fun FirstGiftSheet(
                         .pressScale(press)
                         .fillMaxWidth()
                         .heightIn(min = 56.dp)
+                    val choose = { pays = value; if (askEmail) step = 1 }
                     if (pays == value) {
-                        Button(onClick = { pays = value }, modifier = mod, shape = RoundedCornerShape(16.dp), interactionSource = press) {
+                        Button(onClick = choose, modifier = mod, shape = RoundedCornerShape(16.dp), interactionSource = press) {
                             Text("✓ $label", style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                         }
                     } else {
-                        OutlinedButton(onClick = { pays = value }, modifier = mod, shape = RoundedCornerShape(16.dp), interactionSource = press) {
+                        OutlinedButton(onClick = choose, modifier = mod, shape = RoundedCornerShape(16.dp), interactionSource = press) {
                             Text(label, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                         }
                     }
                 }
-            }
-            if (askEmail) {
-                Text(
-                    stringResource(if (both) R.string.first_gift_email_numbered else R.string.first_gift_email),
-                    style = MaterialTheme.typography.titleLarge,
-                )
+            } else {
+                Text(stringResource(R.string.first_gift_email), style = MaterialTheme.typography.titleLarge)
                 OutlinedTextField(
                     value = mail,
                     onValueChange = { mail = it.trim().take(120) },
@@ -539,14 +550,21 @@ private fun FirstGiftSheet(
                 )
                 Text(stringResource(R.string.first_gift_email_why, receiverName), style = MaterialTheme.typography.bodyMedium)
             }
-            val ok = (!askFees || pays != null) && (!askEmail || emailOk)
-            BigButton(
-                stringResource(R.string.first_gift_go, euros(amountCents)),
-                { onConfirm(if (askFees) pays else null, if (askEmail) mail.trim() else null) },
-                enabled = ok,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-            Text(stringResource(R.string.first_gift_once), style = MaterialTheme.typography.bodyMedium)
+            // Le don part depuis le dernier réglage (l'email s'il est demandé, sinon les frais).
+            if (step == 1 || !askEmail) {
+                val ok = (!askFees || pays != null) && (!askEmail || emailOk)
+                BigButton(
+                    stringResource(R.string.first_gift_go, euros(amountCents)),
+                    { onConfirm(if (askFees) pays else null, if (askEmail) mail.trim() else null) },
+                    enabled = ok,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
+            if (both && step == 1) {
+                TextButton(onClick = { step = 0 }) {
+                    Text(stringResource(R.string.first_gift_back), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
         }
     }
 }

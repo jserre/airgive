@@ -233,16 +233,18 @@
     </string-array>
     <string name="scan_need_permission_detail">L\'app écoute le Bluetooth uniquement quand elle est ouverte. Elle ne sert pas à vous localiser et n\'enregistre aucune position. Le téléphone va vous demander l\'autorisation « Appareils à proximité », puis « Notifications » pour vous prévenir quand un don est confirmé.</string>
     <string name="scan_open_settings">Autorisez « Appareils à proximité » dans Autorisations.</string>
-    <string name="first_gift_title">Avant votre premier don</string>
-    <string name="first_gift_fees_numbered">1. Qui paie les frais Lydia ?</string>
+    <string name="first_gift_title_two">Deux réglages rapides pour vos futurs dons</string>
+    <string name="first_gift_title_one">Un réglage rapide pour vos futurs dons</string>
+    <string name="first_gift_once_two">Demandés une seule fois, modifiables ensuite dans les Paramètres.</string>
+    <string name="first_gift_step">Réglage %1$d sur 2</string>
+    <string name="first_gift_back">← Revenir aux frais</string>
     <string name="first_gift_fees_hint">2,5 % du don, 0,10 € minimum, prélevés par Lydia. AirGive ne touche rien.</string>
     <string name="first_gift_fees_me">Moi : %1$s reçoit %2$s entiers</string>
-    <string name="first_gift_email_numbered">2. Votre email</string>
     <string name="first_gift_email">Votre email</string>
     <string name="first_gift_email_label">Email</string>
     <string name="first_gift_email_why">Lydia l\'exige pour vous envoyer le reçu. Il reste sur ce téléphone et %1$s ne le voit pas.</string>
     <string name="first_gift_go">Donner %1$s avec Lydia</string>
-    <string name="first_gift_once">Demandé une seule fois. Modifiable dans les Paramètres.</string>
+    <string name="first_gift_once">Demandé une seule fois, modifiable ensuite dans les Paramètres.</string>
     <string name="fees_question">Qui paie les frais Lydia ?</string>
     <string name="fees_choice_deducted">Les frais sont déduits de mon don</string>
     <string name="home_change_photo">Changer ma photo</string>
@@ -294,7 +296,7 @@
     <!-- Favoris et personnes croisées (côté donneur), réglage du receveur -->
     <string name="crossed_title">Croisés récemment</string>
     <string name="crossed_button">Croisés récemment (%1$d)</string>
-    <string name="crossed_note">Les personnes passées à moins de 10 m environ pendant que l\'app était ouverte. La liste reste sur ce téléphone, sans lieu ni heure précise, et s\'efface d\'elle-même au bout de 48 heures.</string>
+    <string name="crossed_note">Les personnes qui reçoivent des dons et que vous avez croisées récemment, app AirGive ouverte. Vous pouvez leur donner pendant 48 heures, même si elles ne sont plus à côté de vous. Ensuite, elles s\'effacent de cette liste.\n\nEnvie de pouvoir donner à quelqu\'un plus tard ? Ajoutez-le à vos favoris ⭐</string>
     <string name="crossed_empty">Personne pour l\'instant.</string>
     <string name="favorites_title">Mes favoris</string>
     <string name="favorites_button">Mes favoris (%1$d)</string>
@@ -334,14 +336,14 @@
     <string name="trial_button">Démo / Tester un don</string>
     <string name="trial_intro_title">Démo / Tester un don</string>
     <string name="trial_intro_body">La démo simule l\'affichage d\'un receveur AirGive à proximité (Jérôme, le créateur d\'AirGive) et vous montre la succession d\'écrans pour faire un don.</string>
-    <string name="trial_intro_warning">ATTENTION : si vous allez jusqu\'au bout des écrans Lydia et validez le don de test, celui-ci aura lieu, et sera définitif et non remboursable ! Il n\'y a pas besoin de valider le don pour comprendre l\'utilisation d\'AirGive.</string>
+    <string name="trial_intro_warning">Attention : si vous allez jusqu\'au bout chez Lydia et validez le paiement, le don sera bien réel et définitif. Jérôme vous dira merci, mais ne pourra pas vous rembourser ! Pas besoin d\'aller jusque-là pour comprendre AirGive 😉</string>
     <string name="trial_intro_go">Commencer la démo</string>
     <string name="trial_intro_cancel">Annuler</string>
     <string name="trial_banner">Mode démo · Tester un don</string>
     <string name="trial_quit">Quitter ✕</string>
     <string name="trial_quit_label">Quitter le mode démo</string>
     <string name="trial_avatar_band">Démo - Test de don</string>
-    <string name="trial_detail_warning">⚠️ Démo : le lien Lydia est réel. Si vous validez le paiement chez Lydia, le don est définitif. Pour comprendre AirGive, il suffit de vous arrêter à la page Lydia.</string>
+    <string name="trial_detail_warning">Démo : le lien Lydia est bien réel. Arrêtez-vous à la page Lydia, c\'est suffisant pour tout comprendre 😉 Si vous allez jusqu\'au paiement, le don sera définitif.</string>
     <string name="trial_ended">Mode démo terminé</string>
     <string name="donor_searching">Recherche en cours…</string>
 </resources>

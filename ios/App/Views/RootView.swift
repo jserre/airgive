@@ -48,7 +48,7 @@ struct RootView: View {
             Button("Commencer la démo") { model.startTrial() }
             Button("Annuler", role: .cancel) {}
         } message: {
-            Text("La démo simule l'affichage d'un receveur AirGive à proximité (Jérôme, le créateur d'AirGive) et vous montre la succession d'écrans pour faire un don.\n\n⚠️ ATTENTION : si vous allez jusqu'au bout des écrans Lydia et validez le don de test, celui-ci aura lieu, et sera définitif et non remboursable ! Il n'y a pas besoin de valider le don pour comprendre l'utilisation d'AirGive.")
+            Text("La démo simule l'affichage d'un receveur AirGive à proximité (Jérôme, le créateur d'AirGive) et vous montre la succession d'écrans pour faire un don.\n\nAttention : si vous allez jusqu'au bout chez Lydia et validez le paiement, le don sera bien réel et définitif. Jérôme vous dira merci, mais ne pourra pas vous rembourser ! Pas besoin d'aller jusque-là pour comprendre AirGive 😉")
         }
         .fullScreenCover(item: $model.lydiaPage, onDismiss: { model.lydiaPageClosed() }) { page in
             SafariView(url: page.url) { model.lydiaPage = nil }

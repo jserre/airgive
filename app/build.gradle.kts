@@ -20,8 +20,8 @@ android {
         applicationId = "app.airgive"
         minSdk = 26
         targetSdk = 36
-        versionCode = 56
-        versionName = "0.9.21"
+        versionCode = 57
+        versionName = "0.9.22"
     }
 
     signingConfigs {
