@@ -177,6 +177,7 @@ fun SettingsScreen(
         )
         Text(stringResource(R.string.settings_test_hint), style = MaterialTheme.typography.bodyMedium)
         SecondaryButton(stringResource(R.string.settings_test_1), { onTestNotif(100) })
+        SecondaryButton(stringResource(R.string.settings_test_2), { onTestNotif(200) })
         SecondaryButton(stringResource(R.string.settings_test_5), { onTestNotif(500) })
 
         SectionTitle(R.string.settings_phone)

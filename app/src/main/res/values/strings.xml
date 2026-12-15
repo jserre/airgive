@@ -338,6 +338,7 @@
     <string name="settings_coins_sound_off">Non : chaque don sonne comme une notification ordinaire du téléphone.</string>
     <string name="settings_test_hint">Pour écouter sans attendre un vrai don : la notification s\'affiche comme d\'habitude, rien n\'est compté.</string>
     <string name="settings_test_1">Tester un don de 1 €</string>
+    <string name="settings_test_2">Tester un don de 2 €</string>
     <string name="settings_test_5">Tester un don de 5 €</string>
     <string name="settings_test_blocked">Les notifications d\'AirGive sont désactivées : réactivez-les dans les réglages du téléphone.</string>
     <string name="settings_coins">Pièces même en vibreur</string>
