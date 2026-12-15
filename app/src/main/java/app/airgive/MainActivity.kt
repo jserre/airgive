@@ -130,13 +130,13 @@ class MainActivity : ComponentActivity() {
     private var crossed by mutableStateOf<List<DonorMemory.Known>>(emptyList())
     private var keepCrossed by mutableStateOf(true)
     private var listedInCrossed by mutableStateOf(true)
+    private var coinsWhenSilent by mutableStateOf(true)
+    private var coinsSound by mutableStateOf(true)
 
     /** Don en attente de confirmation par le téléphone du receveur (Bluetooth). */
     private var awaiting: Store.Given? = null
     private var confirmedGivenId by mutableStateOf<Long?>(null)
 
-    /** Don pour lequel le donneur a déjà entendu les pièces (réponse « Oui ») : pas de second son à la confirmation. */
-    private var coinsHeardFor: Long? = null
 
     /** Demande d'autorisations système, lancée après l'écran d'explication. */
     private var afterPermissions: (() -> Unit)? = null
@@ -178,6 +178,8 @@ class MainActivity : ComponentActivity() {
         keepCrossed = memory.keepCrossed
         trialHintSeen = store.trialHintSeen
         listedInCrossed = store.listedInCrossed
+        coinsWhenSilent = store.coinsWhenSilent
+        coinsSound = store.coinsSound
         refreshMemory()
         // Les conditions d'utilisation doivent être acceptées avant tout autre écran.
         screen = if (store.termsAccepted < TERMS_VERSION) Screen.Terms else startScreen()
@@ -326,7 +328,7 @@ class MainActivity : ComponentActivity() {
     private fun notifyConfirmed(g: Store.Given) {
         val text = getString(R.string.confirm_notif_text, euros(g.cents), g.name)
         Toast.makeText(this, text, Toast.LENGTH_LONG).show()
-        DonationNotifier.notifyConfirmed(this, (g.id % 100_000).toInt() + 10, text, g.cents, sound = g.id != coinsHeardFor)
+        DonationNotifier.notifyConfirmed(this, (g.id % 100_000).toInt() + 10, text)
     }
 
     private fun monthsOf(times: List<Long>): List<Pair<String, List<Int>>> {
@@ -622,7 +624,6 @@ class MainActivity : ComponentActivity() {
         if (demo) {
             Toast.makeText(this, R.string.demo_no_payment, Toast.LENGTH_LONG).show()
             screen = Screen.Thanks(receiver, amountCents, DEMO_GIVEN_ID)
-            DonationNotifier.playCoins(this, amountCents)
             return
         }
         // Première fois : on demande le droit d'afficher la notification « don confirmé », puis on continue.
@@ -823,11 +824,6 @@ class MainActivity : ComponentActivity() {
                 onAnswer = { passed ->
                     store.logDonationAnswer(s.receiver.name, s.amountCents, passed)
                     store.updateGiven(s.givenId, if (passed) Store.GIVEN_DECLARED else Store.GIVEN_CANCELLED)
-                    if (passed) {
-                        // Le donneur entend les pièces tomber dès qu'il dit que le don est passé.
-                        coinsHeardFor = s.givenId
-                        DonationNotifier.playCoins(this, s.amountCents)
-                    }
                     if (!passed) {
                         if (awaiting?.id == s.givenId) awaiting = null
                         Toast.makeText(this, R.string.thanks_not_passed, Toast.LENGTH_SHORT).show()
@@ -962,6 +958,22 @@ class MainActivity : ComponentActivity() {
                     // Le choix part tout de suite dans le signal Bluetooth.
                     ReceiverBeaconService.refresh(this)
                     EventLog.log(this, "Receveur : listes « croisés » ${if (listedInCrossed) "acceptées" else "refusées"}")
+                },
+                coinsSound = coinsSound,
+                onToggleCoinsSound = {
+                    coinsSound = !coinsSound
+                    store.coinsSound = coinsSound
+                },
+                onTestNotif = { cents ->
+                    // Essai sans payer : même notification et même son qu'un vrai don, rien n'est compté.
+                    if (!DonationNotifier.notifyReceived(this, cents, delayMs = 0, test = true)) {
+                        Toast.makeText(this, R.string.settings_test_blocked, Toast.LENGTH_LONG).show()
+                    }
+                },
+                coinsWhenSilent = coinsWhenSilent,
+                onToggleCoins = {
+                    coinsWhenSilent = !coinsWhenSilent
+                    store.coinsWhenSilent = coinsWhenSilent
                 },
             )
 

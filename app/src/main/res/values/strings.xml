@@ -54,6 +54,9 @@
     <string name="received_notif_channel">Dons reçus</string>
     <string name="received_notif_title">Don reçu</string>
     <string name="received_notif_text">Vous venez de recevoir %1$s.</string>
+    <string name="received_standard_channel">Dons reçus (son du téléphone)</string>
+    <string name="test_notif_title">Notification de test</string>
+    <string name="test_notif_text">Voici ce que vous verrez et entendrez pour un don de %1$s. Rien n\'est compté.</string>
     <string name="confirm_notif_text">Votre don de %1$s à %2$s est bien arrivé.</string>
     <string name="history_given_title">Mes dons</string>
     <string name="history_given_empty">Vous n\'avez pas encore fait de don avec AirGive.</string>
@@ -208,7 +211,7 @@
         <item>L\'argent passe-t-il par AirGive ?|Non, jamais. AirGive se contente d\'ouvrir la page de paiement Lydia de la personne. L\'argent va directement de la carte du donneur au compte Lydia de la personne aidée. Il n\'y a ni cagnotte commune, ni association intermédiaire.</item>
         <item>Où vont mes données ?|Nulle part. AirGive n\'a pas de serveur et pas de compte utilisateur. L\'app n\'a même pas l\'autorisation d\'accéder à Internet : seule la page de paiement Lydia s\'ouvre dans votre navigateur. Votre profil, votre historique et vos réglages restent sur votre téléphone.</item>
         <item>Suis-je localisé ou suivi ?|Non. AirGive n\'utilise pas le GPS et n\'enregistre aucune position. Le Bluetooth sert seulement à se repérer entre téléphones à quelques mètres. Sur les téléphones anciens (Android 11 et moins), Android exige l\'autorisation « Position » pour chercher en Bluetooth : AirGive ne s\'en sert pour rien d\'autre.</item>
-        <item>D\'où viennent les sons de pièces ?|Ce sont les enregistrements « Clinking Coins 9 » et « Clinking Coins 10 » d\'AleXZavesa, publiés sur freesound.org sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Ils sont utilisés sans modification. Le son suit le réglage de votre téléphone : rien en mode silencieux ou « Ne pas déranger ».</item>
+        <item>D\'où viennent les sons de pièces ?|Ce sont les enregistrements « Clinking Coins 9 » et « Clinking Coins 10 » d\'AleXZavesa, publiés sur freesound.org sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Ils sont utilisés sans modification et ne sont joués que chez la personne qui reçoit, à chaque don. Ses Paramètres permettent de les entendre même en vibreur, de les remplacer par le son de notification du téléphone et d\'envoyer une notification de test. Rien ne sonne en « Ne pas déranger ».</item>
     </string-array>
     <string-array name="faq_donor">
         <item>Comment être sûr que mon don arrive à la bonne personne ?|Le prénom et la photo affichés viennent du téléphone de la personne, à quelques mètres de vous : vérifiez qu\'ils correspondent à celle que vous avez en face. La page Lydia affiche ensuite le destinataire avant de payer. Quand son téléphone reçoit le don, AirGive vous le confirme. Limite à connaître : AirGive ne vérifie pas l\'identité des personnes.</item>
@@ -329,6 +332,17 @@
     <string name="settings_listed_title">Listes « croisés récemment »</string>
     <string name="settings_listed">Apparaître dans les listes des donneurs</string>
     <string name="settings_listed_on">Oui : un donneur qui vous a croisé à quelques mètres peut vous retrouver pendant 48 heures pour donner après coup. Il ne voit ni lieu ni heure précise.</string>
+    <string name="settings_coins_title">Son des dons reçus</string>
+    <string name="settings_coins_sound">Son de pièces</string>
+    <string name="settings_coins_sound_on">Oui : chaque don fait tomber des pièces, plus ou moins nombreuses selon le montant.</string>
+    <string name="settings_coins_sound_off">Non : chaque don sonne comme une notification ordinaire du téléphone.</string>
+    <string name="settings_test_hint">Pour écouter sans attendre un vrai don : la notification s\'affiche comme d\'habitude, rien n\'est compté.</string>
+    <string name="settings_test_1">Tester un don de 1 €</string>
+    <string name="settings_test_5">Tester un don de 5 €</string>
+    <string name="settings_test_blocked">Les notifications d\'AirGive sont désactivées : réactivez-les dans les réglages du téléphone.</string>
+    <string name="settings_coins">Pièces même en vibreur</string>
+    <string name="settings_coins_on">Oui : à chaque don, les pièces sonnent même si le téléphone est en vibreur ou en silencieux, sur le volume multimédia. Jamais en « Ne pas déranger ».</string>
+    <string name="settings_coins_off">Non : les pièces suivent la sonnerie du téléphone, rien en vibreur, en silencieux ou en « Ne pas déranger ».</string>
     <string name="settings_listed_off">Non : vous n\'apparaissez qu\'aux donneurs qui sont près de vous, au moment présent.</string>
     <!-- Démo / Tester un don : profil réel de Jérôme, lien Lydia réel (voir data/Trial.kt). -->
     <string name="trial_menu">Démo / Tester un don</string>

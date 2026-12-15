@@ -185,7 +185,6 @@ struct FaqScreen: View {
         ("L'argent passe-t-il par AirGive ?", "Non, jamais. AirGive se contente d'ouvrir la page de paiement Lydia de la personne. L'argent va directement de la carte du donneur au compte Lydia de la personne aidée. Il n'y a ni cagnotte commune, ni association intermédiaire."),
         ("Où vont mes données ?", "Nulle part. AirGive n'a pas de serveur et pas de compte utilisateur. L'app n'envoie rien sur Internet : seule la page de paiement Lydia s'ouvre, dans le navigateur du téléphone. Votre historique et vos réglages restent sur votre téléphone."),
         ("Suis-je localisé ou suivi ?", "Non. AirGive n'utilise pas le GPS et n'enregistre aucune position. Le Bluetooth sert seulement à se repérer entre téléphones à quelques mètres, et uniquement quand l'app est ouverte."),
-        ("D'où viennent les sons de pièces ?", "Ce sont les enregistrements « Clinking Coins 9 » et « Clinking Coins 10 » d'AleXZavesa, publiés sur freesound.org sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0)."),
         ("Puis-je recevoir des dons avec un iPhone ?", "Pas encore. Sur iPhone, AirGive permet de donner. Pour recevoir des dons, il faut aujourd'hui l'application AirGive pour Android."),
     ]
 

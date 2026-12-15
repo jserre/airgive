@@ -101,6 +101,11 @@ fun SettingsScreen(
     onClearFavorites: () -> Unit = {},
     listedInCrossed: Boolean = true,
     onToggleListed: () -> Unit = {},
+    coinsSound: Boolean = true,
+    onToggleCoinsSound: () -> Unit = {},
+    coinsWhenSilent: Boolean = true,
+    onToggleCoins: () -> Unit = {},
+    onTestNotif: (Int) -> Unit = {},
 ) = ScreenFrame(demo, onToggleDemo) {
     Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
 
@@ -158,6 +163,21 @@ fun SettingsScreen(
             stringResource(if (listedInCrossed) R.string.settings_listed_on else R.string.settings_listed_off),
             listedInCrossed, onToggleListed,
         )
+
+        SectionTitle(R.string.settings_coins_title)
+        SwitchRow(
+            stringResource(R.string.settings_coins_sound),
+            stringResource(if (coinsSound) R.string.settings_coins_sound_on else R.string.settings_coins_sound_off),
+            coinsSound, onToggleCoinsSound,
+        )
+        if (coinsSound) SwitchRow(
+            stringResource(R.string.settings_coins),
+            stringResource(if (coinsWhenSilent) R.string.settings_coins_on else R.string.settings_coins_off),
+            coinsWhenSilent, onToggleCoins,
+        )
+        Text(stringResource(R.string.settings_test_hint), style = MaterialTheme.typography.bodyMedium)
+        SecondaryButton(stringResource(R.string.settings_test_1), { onTestNotif(100) })
+        SecondaryButton(stringResource(R.string.settings_test_5), { onTestNotif(500) })
 
         SectionTitle(R.string.settings_phone)
         Text(stringResource(bleStatus), style = MaterialTheme.typography.bodyMedium)

@@ -49,8 +49,6 @@ final class AppModel: ObservableObject {
 
     /// Don en attente de confirmation par le téléphone du receveur (Bluetooth).
     private var awaiting: Given?
-    /// Don pour lequel le donneur a déjà entendu les pièces (réponse « Oui ») : pas de second son à la confirmation.
-    private var coinsHeardFor: Int64?
     private var pendingThanks: Screen?
     private var active = false
 
@@ -359,12 +357,10 @@ final class AppModel: ObservableObject {
             // Mode démo : aucune page Lydia, aucun paiement. La confirmation est simulée.
             // Rien n'est écrit dans « Mes dons ».
             let fakeId = Int64(Date().timeIntervalSince1970 * 1000)
-            let cents = amountCents
             screen = .thanks(receiver: r, cents: amountCents, givenId: fakeId)
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
                 guard let self = self, self.demo else { return }
                 self.confirmedGivenId = fakeId
-                CoinSound.play(cents: cents)
             }
             return
         }
@@ -397,11 +393,6 @@ final class AppModel: ObservableObject {
             return
         }
         store.updateGiven(id: givenId, status: passed ? .declared : .cancelled)
-        if passed {
-            // Le donneur entend les pièces tomber dès qu'il dit que le don est passé.
-            coinsHeardFor = givenId
-            CoinSound.play(cents: cents)
-        }
         if !passed {
             if awaiting?.id == givenId { awaiting = nil }
             notice = "C'est noté : aucun don n'a été fait."
@@ -421,7 +412,6 @@ final class AppModel: ObservableObject {
         confirmedGivenId = g.id
         EventLog.shared.log("Don de \(Money.euros(g.cents)) confirmé par le téléphone de la personne")
         notice = "Votre don de \(Money.euros(g.cents)) à \(g.name) est bien arrivé."
-        if coinsHeardFor != g.id { CoinSound.play(cents: g.cents) }
     }
 
     // MARK: Phrase d'accueil

@@ -37,6 +37,16 @@ class Store(context: Context) {
         get() = prefs.getBoolean("listed_in_crossed", true)
         set(v) = prefs.edit { putBoolean("listed_in_crossed", v) }
 
+    /** Réglage du receveur : son de pièces (oui par défaut) ou son de notification habituel du téléphone. */
+    var coinsSound: Boolean
+        get() = prefs.getBoolean("coins_sound", true)
+        set(v) = prefs.edit { putBoolean("coins_sound", v) }
+
+    /** Réglage du receveur : pièces audibles même en vibreur ou silencieux (oui par défaut ; jamais en « Ne pas déranger »). */
+    var coinsWhenSilent: Boolean
+        get() = prefs.getBoolean("coins_when_silent", true)
+        set(v) = prefs.edit { putBoolean("coins_when_silent", v) }
+
     var receiverOnboarded: Boolean
         get() = prefs.getBoolean("receiver_onboarded", false)
         set(v) = prefs.edit { putBoolean("receiver_onboarded", v) }
