@@ -36,7 +36,7 @@ Le nom « AirGive », l'icône, les logos, les visuels et la photo du profil de 
 
 ## Contributions
 
-Les propositions sont les bienvenues sous forme de *pull request*. Jérôme Serre relit chacune d'elles et décide seul de l'intégrer ou non. Une contribution intégrée est diffusée sous la même licence Apache 2.0 (article 5 de la licence).
+Les propositions sont les bienvenues sous forme de *pull request*. Jérôme Serre relit chacune d'elles et décide seul de l'intégrer ou non. Une contribution intégrée est diffusée sous la même licence Apache 2.0 (article 5 de la licence). Le dépôt public est une copie du dépôt de travail, qui reste privé : une proposition acceptée y est reportée, puis publiée avec la mise à jour suivante.
 
 ## Crédits
 
