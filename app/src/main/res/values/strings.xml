@@ -345,5 +345,6 @@
     <string name="trial_avatar_band">Démo - Test de don</string>
     <string name="trial_detail_warning">Démo : le lien Lydia est bien réel. Arrêtez-vous à la page Lydia, c\'est suffisant pour tout comprendre 😉 Si vous allez jusqu\'au paiement, le don sera définitif.</string>
     <string name="trial_ended">Mode démo terminé</string>
+    <string name="trial_tap_hint">Touchez le profil pour faire un don</string>
     <string name="donor_searching">Recherche en cours…</string>
 </resources>

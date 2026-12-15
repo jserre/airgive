@@ -105,6 +105,8 @@ class MainActivity : ComponentActivity() {
     private var trial by mutableStateOf(false)
     /** Fenêtre d'explication affichée avant d'entrer dans la démo. */
     private var trialIntro by mutableStateOf(false)
+    /** Flèche animée « Touchez le profil », montrée à la première démo seulement. */
+    private var trialHintSeen by mutableStateOf(false)
     /** « Partager AirGive » : écran de démarrage et QR code pour installer l'app. Un toucher le referme. */
     private var shareShown by mutableStateOf(false)
     private var receivers by mutableStateOf<List<NearbyReceiver>>(emptyList())
@@ -174,6 +176,7 @@ class MainActivity : ComponentActivity() {
         }
         hidden = store.hiddenReceivers
         keepCrossed = memory.keepCrossed
+        trialHintSeen = store.trialHintSeen
         listedInCrossed = store.listedInCrossed
         refreshMemory()
         // Les conditions d'utilisation doivent être acceptées avant tout autre écran.
@@ -750,7 +753,11 @@ class MainActivity : ComponentActivity() {
                         else -> restartSource()
                     }
                 },
-                onSelect = { amountCents = DEFAULT_AMOUNT_CENTS; screen = Screen.DonorDetail(it) },
+                onSelect = {
+                    if (trial && !trialHintSeen) { trialHintSeen = true; store.trialHintSeen = true }
+                    amountCents = DEFAULT_AMOUNT_CENTS
+                    screen = Screen.DonorDetail(it)
+                },
                 onRefresh = { EventLog.log(this, "Donneur : « Rechercher à nouveau » touché"); restartSource() },
                 onSettings = { openSettings(Screen.DonorList) },
                 onFaq = { screen = Screen.Faq(Screen.DonorList) },
@@ -765,6 +772,7 @@ class MainActivity : ComponentActivity() {
                     .take(2).map { receiverOf(it, "") },
                 favoritesPreview = favorites.take(2).map { receiverOf(it, "") },
                 trial = trial,
+                tapHint = trial && !trialHintSeen,
                 // Nouveau donneur (aucun don, démo jamais lancée) : bouton en bas de la liste.
                 showTrialButton = !trial && !demo && !store.trialSeen &&
                     androidx.compose.runtime.remember(confirmedGivenId) { store.givenHistory().isEmpty() },

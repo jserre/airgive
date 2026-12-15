@@ -40,6 +40,10 @@ struct DonorListScreen: View {
                 } else {
                     ForEach(model.visibleReceivers) { r in
                         Button {
+                            if model.trial && !model.trialHintSeen {
+                                model.trialHintSeen = true
+                                model.store.trialHintSeen = true
+                            }
                             model.amountCents = Money.defaultAmountCents
                             model.screen = .detail(r, from: nil)
                         } label: {
@@ -56,6 +60,10 @@ struct DonorListScreen: View {
                             .padding(16)
                             .background(Theme.card, in: RoundedRectangle(cornerRadius: 20))
                         }
+                    }
+                    // Première démo : flèche qui bouge sous le profil, pour montrer qu'il faut le toucher.
+                    if model.trial && !model.trialHintSeen {
+                        TapHint()
                     }
                     if !model.demo && !model.trial {
                         SecondaryButton(title: "Rechercher à nouveau") { model.refresh() }
@@ -111,6 +119,26 @@ struct DonorListScreen: View {
         case .unsupported:
             Text("Cet appareil n'a pas de Bluetooth basse consommation : la recherche est impossible.").font(Theme.bodyLarge)
         }
+    }
+}
+
+/// Flèche animée qui monte et descend vers le profil, avec « Touchez le profil pour faire un don ».
+struct TapHint: View {
+    @State private var up = false
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("👆")
+                .font(.system(size: 40))
+                .offset(y: up ? -14 : 0)
+                .animation(.easeInOut(duration: 0.5).repeatForever(autoreverses: true), value: up)
+            Text("Touchez le profil pour faire un don")
+                .font(Theme.titleMedium)
+                .foregroundColor(Theme.trial)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .onAppear { up = true }
     }
 }
 

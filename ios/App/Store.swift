@@ -43,6 +43,12 @@ final class Store {
         set { defaults.set(newValue, forKey: "trial_seen") }
     }
 
+    /// La flèche « Touchez le profil » de la démo a servi : on ne la montre qu'une fois.
+    var trialHintSeen: Bool {
+        get { defaults.bool(forKey: "trial_hint_seen") }
+        set { defaults.set(newValue, forKey: "trial_hint_seen") }
+    }
+
     /// Version des conditions d'utilisation acceptée sur ce téléphone (0 = jamais).
     var termsAccepted: Int {
         get { defaults.integer(forKey: "terms_accepted") }

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.offset
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
@@ -79,6 +81,7 @@ fun DonorListScreen(
     crossedPreview: List<NearbyReceiver> = emptyList(),
     favoritesPreview: List<NearbyReceiver> = emptyList(),
     trial: Boolean = false,
+    tapHint: Boolean = false,
     showTrialButton: Boolean = false,
     onTrial: () -> Unit = {},
 ) = ScreenFrame(demo, onToggleDemo) {
@@ -178,6 +181,8 @@ fun DonorListScreen(
             }
         }
     }
+    // Première démo : flèche qui bouge sous le profil, pour montrer qu'il faut le toucher.
+    if (tapHint && !searching && receivers.isNotEmpty()) TapHint()
     if (canSearch && !searching && receivers.isNotEmpty()) SecondaryButton(stringResource(R.string.donor_refresh), search)
     // Donner après coup : boutons discrets, affichés seulement s'il y a quelqu'un, avec leurs miniatures.
     if (crossedCount > 0) PeopleButton(stringResource(R.string.crossed_button, crossedCount), crossedPreview, onCrossed)
@@ -566,6 +571,34 @@ private fun FirstGiftSheet(
                 }
             }
         }
+    }
+}
+
+/** Flèche animée qui monte et descend vers le profil, avec « Touchez le profil pour faire un don ». */
+@Composable
+private fun TapHint() {
+    val bounce = androidx.compose.animation.core.rememberInfiniteTransition(label = "fleche")
+    val offset by bounce.animateFloat(
+        initialValue = 0f,
+        targetValue = -14f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            androidx.compose.animation.core.tween<Float>(500),
+            androidx.compose.animation.core.RepeatMode.Reverse,
+        ),
+        label = "fleche",
+    )
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            "👆",
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier.offset(y = offset.dp),
+        )
+        Text(
+            stringResource(R.string.trial_tap_hint),
+            style = MaterialTheme.typography.titleMedium,
+            color = colorResource(R.color.trial),
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

@@ -193,6 +193,11 @@ class Store(context: Context) {
         get() = prefs.getBoolean("trial_seen", false)
         set(v) = prefs.edit { putBoolean("trial_seen", v) }
 
+    /** La flèche « Touchez le profil » de la démo a servi : on ne la montre qu'une fois. */
+    var trialHintSeen: Boolean
+        get() = prefs.getBoolean("trial_hint_seen", false)
+        set(v) = prefs.edit { putBoolean("trial_hint_seen", v) }
+
     var askedDonorNotifications: Boolean
         get() = prefs.getBoolean("asked_donor_notifications", false)
         set(v) = prefs.edit { putBoolean("asked_donor_notifications", v) }

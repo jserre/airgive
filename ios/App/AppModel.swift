@@ -20,6 +20,8 @@ final class AppModel: ObservableObject {
     @Published var trial = false
     /// Fenêtre d'explication affichée avant d'entrer dans la démo.
     @Published var trialIntro = false
+    /// Flèche animée « Touchez le profil », montrée à la première démo seulement.
+    @Published var trialHintSeen = false
     /// « Rechercher à nouveau » : l'indicateur de recherche reste au moins une seconde, pour que l'appui se voie.
     @Published var searching = false
     @Published var email: String
@@ -59,6 +61,7 @@ final class AppModel: ObservableObject {
         feesChosen = store.feesChosen
         hidden = store.hiddenReceivers
         keepCrossed = store.keepCrossed
+        trialHintSeen = store.trialHintSeen
         if store.termsAccepted < Moderation.termsVersion { screen = .terms }
         PhotoCache.purgeOld()
         // Reprend le dernier don non confirmé s'il est récent (app fermée entre-temps).
