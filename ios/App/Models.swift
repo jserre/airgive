@@ -89,6 +89,23 @@ enum Screen: Equatable {
     case diagnostic
 }
 
+extension Screen: Hashable {
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(String(describing: self))
+    }
+
+    /// Écrans empilés au-dessus de la liste « Près de vous » : le geste de retour d'iOS remonte d'un cran,
+    /// vers le même écran que le bouton « Retour » (et que le retour d'Android, `parentOf`).
+    var navigationPath: [Screen] {
+        switch self {
+        case .terms, .list: return []
+        case .detail(_, let from): return from.map { [.people($0), self] } ?? [self]
+        case .diagnostic: return [.settings, .diagnostic]
+        default: return [self]
+        }
+    }
+}
+
 enum PeopleList: Equatable {
     case crossed, favorites
 }

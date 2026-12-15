@@ -416,3 +416,93 @@ struct IllustratedAvatar: View {
         }
     }
 }
+
+// MARK: - Fenêtres opaques
+
+/// Depuis iOS 26, les volets et les fenêtres d'alerte du système sont translucides (« verre ») : le contenu
+/// de l'écran se voit à travers. Jérôme veut des fenêtres opaques, comme sur Android (15 déc. 2026).
+extension View {
+    /// Fond blanc plein pour un volet (`sheet`), au lieu du fond translucide d'iOS 26.
+    @ViewBuilder
+    func opaqueSheetBackground() -> some View {
+        if #available(iOS 16.4, *) {
+            presentationBackground(Color.white)
+        } else {
+            self
+        }
+    }
+
+    /// Fenêtre de confirmation à fond blanc plein, à la place de `.alert` (translucide sous iOS 26).
+    func opaqueAlert(_ title: String, isPresented: Binding<Bool>, buttons: [AlertButton], message: String) -> some View {
+        overlay {
+            if isPresented.wrappedValue {
+                OpaqueAlert(title: title, message: message, buttons: buttons) { isPresented.wrappedValue = false }
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: isPresented.wrappedValue)
+    }
+}
+
+struct AlertButton: Identifiable {
+    enum Role { case normal, cancel, destructive }
+    let id = UUID()
+    let title: String
+    let role: Role
+    let action: () -> Void
+
+    init(_ title: String, role: Role = .normal, action: @escaping () -> Void = {}) {
+        self.title = title
+        self.role = role
+        self.action = action
+    }
+}
+
+struct OpaqueAlert: View {
+    let title: String
+    let message: String
+    let buttons: [AlertButton]
+    let close: () -> Void
+
+    var body: some View {
+        ZStack {
+            // Voile sombre derrière la fenêtre ; un appui dessus vaut « Annuler », comme sur Android.
+            Color.black.opacity(0.45)
+                .ignoresSafeArea()
+                .onTapGesture(perform: close)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 16) {
+                Text(title).font(Theme.title)
+                Text(message)
+                    .font(Theme.body)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(spacing: 10) {
+                    // Les actions d'abord, « Annuler » / « Retour » en dernier.
+                    ForEach(buttons.filter { $0.role != .cancel } + buttons.filter { $0.role == .cancel }) { b in
+                        Button {
+                            close()
+                            b.action()
+                        } label: {
+                            Text(b.title)
+                                .font(b.role == .cancel ? Theme.bodyLarge : Theme.label)
+                                .multilineTextAlignment(.center)
+                                .foregroundColor(b.role == .cancel ? Theme.brand : .white)
+                                .frame(maxWidth: .infinity, minHeight: 56)
+                                .padding(.horizontal, 12)
+                                .background(b.role == .cancel ? Color.white : (b.role == .destructive ? Theme.error : Theme.brand),
+                                            in: RoundedRectangle(cornerRadius: 16))
+                                .overlay(RoundedRectangle(cornerRadius: 16)
+                                    .stroke(b.role == .cancel ? Theme.brand : Color.clear, lineWidth: 1.5))
+                        }
+                    }
+                }
+            }
+            .foregroundColor(Theme.text)
+            .padding(24)
+            .background(Color.white, in: RoundedRectangle(cornerRadius: 24))
+            .padding(24)
+            .accessibilityElement(children: .contain)
+        }
+        .transition(.opacity)
+    }
+}

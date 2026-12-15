@@ -6,26 +6,23 @@ struct RootView: View {
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
-        Group {
-            switch model.screen {
-            case .terms:
-                TermsScreen()
-            case .list:
-                DonorListScreen()
-            case .detail(let receiver, let from):
-                DonorDetailScreen(receiver: receiver, from: from)
-            case .people(let list):
-                DonorPeopleScreen(list: list)
-            case .thanks(let receiver, let cents, let givenId):
-                ThanksScreen(receiver: receiver, amountCents: cents, givenId: givenId)
-            case .history:
-                HistoryScreen()
-            case .settings:
-                SettingsScreen()
-            case .faq:
-                FaqScreen()
-            case .diagnostic:
-                DiagnosticScreen()
+        // Pile de navigation native (demande de Jérôme, 15 déc. 2026) : elle apporte le geste standard d'iOS,
+        // glisser depuis le bord gauche pour revenir à l'écran parent, comme le bouton retour d'Android.
+        // Le chemin de la pile se déduit de l'écran en cours, et un retour par le geste change l'écran en cours.
+        NavigationStack(path: Binding(
+            get: { model.screen.navigationPath },
+            set: { path in
+                let next = path.last ?? .list
+                if next != model.screen { model.screen = next }
+            }
+        )) {
+            Group {
+                if model.screen == .terms { TermsScreen() } else { DonorListScreen() }
+            }
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Screen.self) { screen in
+                RootView.destination(screen)
+                    .toolbar(.hidden, for: .navigationBar)
             }
         }
         // Tous les boutons de l'app réagissent visiblement à l'appui (sauf ceux qui imposent un autre style).
@@ -44,12 +41,10 @@ struct RootView: View {
                 ShareAirGiveView { model.shareShown = false }
             }
         }
-        .alert("Démo / Tester un don", isPresented: $model.trialIntro) {
-            Button("Commencer la démo") { model.startTrial() }
-            Button("Annuler", role: .cancel) {}
-        } message: {
-            Text("La démo simule l'affichage d'un receveur AirGive à proximité (Jérôme, le créateur d'AirGive) et vous montre la succession d'écrans pour faire un don.\n\nAttention : si vous allez jusqu'au bout chez Lydia et validez le paiement, le don sera bien réel et définitif. Jérôme vous dira merci, mais ne pourra pas vous rembourser ! Pas besoin d'aller jusque-là pour comprendre AirGive 😉")
-        }
+        .opaqueAlert("Démo / Tester un don", isPresented: $model.trialIntro, buttons: [
+            AlertButton("Commencer la démo") { model.startTrial() },
+            AlertButton("Annuler", role: .cancel),
+        ], message: "La démo simule l'affichage d'un receveur AirGive à proximité (Jérôme, le créateur d'AirGive) et vous montre la succession d'écrans pour faire un don.\n\nAttention : si vous allez jusqu'au bout chez Lydia et validez le paiement, le don sera bien réel et définitif. Jérôme vous dira merci, mais ne pourra pas vous rembourser ! Pas besoin d'aller jusque-là pour comprendre AirGive 😉")
         .fullScreenCover(item: $model.lydiaPage, onDismiss: { model.lydiaPageClosed() }) { page in
             SafariView(url: page.url) { model.lydiaPage = nil }
                 .ignoresSafeArea()
@@ -57,7 +52,46 @@ struct RootView: View {
         .sheet(item: $model.infoPage) { page in
             SafariView(url: page.url) { model.infoPage = nil }
                 .ignoresSafeArea()
+                .opaqueSheetBackground()
         }
+    }
+
+    /// Écran affiché au-dessus de la liste (le haut de la pile).
+    @ViewBuilder
+    static func destination(_ screen: Screen) -> some View {
+        switch screen {
+        case .terms:
+            TermsScreen()
+        case .list:
+            DonorListScreen()
+        case .detail(let receiver, let from):
+            DonorDetailScreen(receiver: receiver, from: from)
+        case .people(let list):
+            DonorPeopleScreen(list: list)
+        case .thanks(let receiver, let cents, let givenId):
+            ThanksScreen(receiver: receiver, amountCents: cents, givenId: givenId)
+        case .history:
+            HistoryScreen()
+        case .settings:
+            SettingsScreen()
+        case .faq:
+            FaqScreen()
+        case .diagnostic:
+            DiagnosticScreen()
+        }
+    }
+}
+
+/// Le bandeau de navigation d'iOS est caché (l'app a son propre bandeau bleu), ce qui désactive d'ordinaire
+/// le geste de retour par le bord gauche. On le réactive, dès qu'il y a un écran à quitter.
+extension UINavigationController: UIGestureRecognizerDelegate {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = self
+    }
+
+    public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        viewControllers.count > 1
     }
 }
 

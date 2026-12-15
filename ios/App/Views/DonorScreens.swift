@@ -285,18 +285,14 @@ struct DonorDetailScreen: View {
                 moderationButton("Signaler cette personne", color: Theme.error) { confirmReport = true }
             }
         }
-        .alert("Masquer \(r.name) ?", isPresented: $confirmHide) {
-            Button("Masquer") { model.hide(r) }
-            Button("Retour", role: .cancel) {}
-        } message: {
-            Text("\(r.name) n'apparaîtra plus sur ce téléphone. Vous pourrez annuler dans les Paramètres.")
-        }
-        .alert("Signaler \(r.name) ?", isPresented: $confirmReport) {
-            Button("Signaler", role: .destructive) { model.report(r) }
-            Button("Retour", role: .cancel) {}
-        } message: {
-            Text("Un e-mail déjà rempli va s'ouvrir : dites en une phrase ce qui pose problème (prénom, photo ou message), puis envoyez-le. \(r.name) sera aussi masqué sur ce téléphone.")
-        }
+        .opaqueAlert("Masquer \(r.name) ?", isPresented: $confirmHide, buttons: [
+            AlertButton("Masquer") { model.hide(r) },
+            AlertButton("Retour", role: .cancel),
+        ], message: "\(r.name) n'apparaîtra plus sur ce téléphone. Vous pourrez annuler dans les Paramètres.")
+        .opaqueAlert("Signaler \(r.name) ?", isPresented: $confirmReport, buttons: [
+            AlertButton("Signaler", role: .destructive) { model.report(r) },
+            AlertButton("Retour", role: .cancel),
+        ], message: "Un e-mail déjà rempli va s'ouvrir : dites en une phrase ce qui pose problème (prénom, photo ou message), puis envoyez-le. \(r.name) sera aussi masqué sur ce téléphone.")
         .sheet(isPresented: $setup, onDismiss: {
             if let pays = pendingPays { model.chooseFees(pays) }
             if let mail = pendingMail { model.setEmail(mail) }
@@ -403,6 +399,7 @@ struct FirstGiftSheet: View {
             .padding(24)
         }
         .background(Color.white.ignoresSafeArea())
+        .opaqueSheetBackground()
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }
