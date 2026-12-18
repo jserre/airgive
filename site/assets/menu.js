@@ -32,3 +32,17 @@ document.addEventListener("DOMContentLoaded", function () {
   // Un lien vers une ancre fait descendre : on garde le bandeau caché, la section reste lisible.
   top.addEventListener("focusin", function () { top.classList.remove("is-hidden"); });
 });
+
+// Vidéo : le lecteur YouTube (sans cookie) remplace l'affiche au clic seulement.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a.video[data-yt]");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+  f.title = "Vidéo de présentation d'AirGive";
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  a.replaceWith(Object.assign(document.createElement("div"), { className: "video" }));
+  document.querySelector("#video div.video").appendChild(f);
+});
