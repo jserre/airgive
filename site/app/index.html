@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Télécharger AirGive</title>
+  <meta name="description" content="Télécharger l'application AirGive : Google Play sur Android, App Store sur iPhone pour donner.">
+  <link rel="canonical" href="https://airgive.fr/app">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0030FD">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    /*
+      PAGE DU QR CODE DES BADGES (airgive.fr/app).
+      Elle envoie chaque visiteur vers le bon endroit selon son appareil.
+      POUR CHANGER UNE DESTINATION, MODIFIER SEULEMENT CES TROIS LIGNES :
+        - ANDROID : la fiche Google Play.
+        - IPHONE  : la fiche App Store.
+        - AUTRE   : ordinateurs et appareils non reconnus.
+    */
+    var ANDROID = "https://play.google.com/store/apps/details?id=app.airgive";
+    var IPHONE  = "https://apps.apple.com/fr/app/airgive/id6841558524";
+    var AUTRE   = "/";
+
+    (function () {
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var dest = /Android/i.test(ua) ? ANDROID : ios ? IPHONE : AUTRE;
+      location.replace(dest);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/style.css?v=20261208b">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="AirGive, accueil">
+      <img src="/assets/avion.svg" width="48" height="48" alt="">
+      AirGive
+    </a>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <h1>Télécharger AirGive</h1>
+    <p class="updated">Si la page ne s'ouvre pas toute seule, choisissez votre téléphone.</p>
+    <div class="btn-row">
+      <a class="btn on-light" href="https://play.google.com/store/apps/details?id=app.airgive">
+        <span>Android<small>Google Play</small></span>
+      </a>
+      <a class="btn on-light" href="https://apps.apple.com/fr/app/airgive/id6841558524">
+        <span>iPhone<small>App Store, pour donner</small></span>
+      </a>
+    </div>
+    <p style="margin-top:28px"><a href="/">Découvrir AirGive</a></p>
+  </div>
+</main>
+</body>
+</html>

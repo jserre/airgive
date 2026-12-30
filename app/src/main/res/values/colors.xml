@@ -1,0 +1,14 @@
+<resources>
+    <color name="brand">#0030FD</color>
+    <color name="accent">#FFC629</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="success">#0A9046</color>
+    <color name="invisible">#4A4A4A</color>
+    <color name="error">#B00020</color>
+    <color name="background">#FFFFFF</color>
+    <color name="card">#EDF1FF</color>
+    <color name="text">#111111</color>
+    <color name="demo">#FFD23F</color>
+    <!-- Démo / Tester un don : liseré de l'écran, bandeau et anneau de l'avatar. -->
+    <color name="trial">#F26B00</color>
+</resources>
